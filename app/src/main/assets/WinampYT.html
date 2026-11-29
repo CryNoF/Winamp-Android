@@ -189,6 +189,87 @@ input.vr::-webkit-slider-thumb{width:24px;height:12px}
 .controls .grow{flex:1 0 100%;height:0}
 .controls .sp{display:none}
 .controls .cbtn{flex:1 1 0;padding:0 4px}
+/* ---------- Toque moderno (retro suavizado) ---------- */
+.win{border-radius:24px;border:1px solid rgba(255,255,255,.10);padding:8px 12px 14px;
+  box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.10)}
+#app{gap:10px}
+.titlebar{height:28px;margin-bottom:8px}
+.stripes{border-radius:4px;opacity:.55}
+.tbtn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.07);box-shadow:none;font-size:13px;line-height:1}
+.tbtn:active,.tbtn.on{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px var(--acc)}
+.lcd,.dleft,.marquee,.info b,.lcdinput,.sel,#eqCurve,.list,.eqs{border:1px solid rgba(255,255,255,.07);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.55)}
+.dleft{border-radius:18px;padding:6px 10px}
+.marquee{border-radius:12px;padding:0 10px}
+.info b{border-radius:7px;padding:0 6px}
+.lcdinput,.sel,#eqCurve{border-radius:14px;padding-left:12px}
+.sel{padding-right:6px}
+.list{border-radius:18px;padding:6px 5px}
+.list li{border-radius:11px;padding:3px 10px;margin-bottom:2px}
+.list li.sel{box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+.list::-webkit-scrollbar{width:6px}
+.list::-webkit-scrollbar-thumb{border:0;border-radius:6px;background:rgba(255,255,255,.22)}
+.list::-webkit-scrollbar-track{background:transparent}
+.time,.marquee,.list li.cur{text-shadow:0 0 7px color-mix(in srgb,var(--lcd) 50%,transparent)}
+input[type=range]{height:8px;border:0;border-radius:8px;background:rgba(0,0,0,.5);box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}
+#vol{background:linear-gradient(90deg,var(--lcddim),var(--v1) 60%,var(--v2) 85%,var(--v3))}
+input[type=range]::-webkit-slider-thumb{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.85);
+  background:var(--acc);box-shadow:0 2px 6px rgba(0,0,0,.6)}
+#seek{height:8px;margin:12px 0 10px}
+input.vr{width:8px;height:78px;border-radius:8px}
+input.vr::-webkit-slider-thumb{width:20px;height:20px}
+.eqs{border-radius:16px;padding:8px 4px 4px}
+.controls{gap:6px}
+.cbtn{border-radius:14px;height:40px;border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.05));box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.cbtn.sm{border-radius:13px;height:36px}
+.cbtn:active{transform:translateY(1px);box-shadow:none;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.14)}
+.cbtn.on{border-color:var(--lcd);box-shadow:0 0 10px color-mix(in srgb,var(--lcd) 35%,transparent),inset 0 0 8px rgba(0,0,0,.6)}
+.controls .cbtn:nth-child(2){flex:1.7;background:var(--acc);color:#14110a;border-color:transparent;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.controls .cbtn:nth-child(2) *{color:#14110a;fill:#14110a}
+#msg{height:18px;line-height:18px;margin-top:6px}
+.dright{overflow:visible}
+.marquee{height:28px;line-height:26px;font-size:21px}
+.vrow{padding:4px 0}
+.cbtn{color:var(--ttl)}
+.cbtn.on{color:var(--lcd)}
+.controls .cbtn:nth-child(2){color:#14110a}
+body[data-theme=plata] .controls .cbtn:nth-child(2),body[data-theme=plata] .controls .cbtn:nth-child(2) *{color:#fff;fill:#fff}
+/* ---------- Ventana flotante (imagen en imagen) ---------- */
+body.pip{padding:0;display:block;overflow:hidden;height:100vh}
+body.pip #app{width:100%;max-width:none;height:100vh;gap:0}
+body.pip #app > .win:not(#main){display:none}
+body.pip #main{min-height:0;height:100vh;box-sizing:border-box;border-radius:0;border:0;box-shadow:none;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+body.pip #main .titlebar,body.pip #main .controls,body.pip #main .shadebar,body.pip #msg,body.pip .info,body.pip .vrow{display:none !important}
+body.pip #main .full{display:flex;flex-direction:column;gap:8px}
+body.pip .display{flex-direction:column-reverse;gap:8px}
+body.pip .dleft{width:auto;flex-direction:row;align-items:center;gap:10px;padding:4px 10px;border-radius:14px}
+body.pip .trow{height:auto}
+body.pip .time{font-size:32px;line-height:34px}
+body.pip #viz{flex:1;min-width:0;width:auto;height:40px}
+body.pip .marquee{height:26px;line-height:24px;font-size:20px;border-radius:13px}
+body.pip #seek{height:6px;margin:2px 0 0;pointer-events:none}
+body.pip #seek::-webkit-slider-thumb{width:12px;height:12px;border-width:1px}
+/* ---------- Agregar varias canciones ---------- */
+#bBulk{flex:1}
+.bulk{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.68);display:flex;align-items:flex-start;justify-content:center;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 10px 10px;overflow:auto;box-sizing:border-box}
+.bulk[hidden]{display:none}
+.bulkbox{width:100%;max-width:470px;margin:0}
+.bulkhelp{margin:6px 4px 8px;font:13px/1.4 system-ui,sans-serif;color:var(--ttl);opacity:.9}
+.bulkbox textarea{display:block;width:100%;box-sizing:border-box;height:36vh;min-height:130px;resize:none;padding:10px 12px;
+  border-radius:14px;line-height:1.2;font-size:19px;margin-bottom:6px}
+.bulkstat{min-height:38px;margin:4px 4px 8px;color:var(--lcd);font-size:17px;line-height:1.15;word-break:break-word}
+.bulkbox .row .cbtn{flex:1}
+body.pip .bulk{display:none !important}
+.bulkreview{max-height:46vh;overflow:auto;margin-bottom:6px}
+.bulkreview[hidden],#bulkText[hidden],#bulkHelp[hidden],#bulkRvRow[hidden]{display:none}
+.rv{margin:0 0 10px}
+.rvq{color:var(--lcd);font-size:17px;margin:6px 2px 3px;word-break:break-word}
+.rvopt{display:block;width:100%;text-align:left;padding:9px 12px;margin:3px 0;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);color:var(--ttl);font:14px/1.3 system-ui,sans-serif}
+.rvopt.on{border-color:var(--lcd);color:var(--lcd)}
 
 </style>
 </head>
@@ -203,7 +284,7 @@ input.vr::-webkit-slider-thumb{width:24px;height:12px}
       <span class="tbtns">
         <button class="tbtn hostonly" id="tGhost" title="Modo fantasma (Ctrl+Alt+F): los clics atraviesan el reproductor. Mantén Ctrl o Alt para usarlo">👻</button>
         <button class="tbtn hostonly" id="tTop" title="Siempre visible (encima de las demás ventanas)">📌</button>
-        <button class="tbtn" id="tShade" title="Mini reproductor">▁</button>
+        <button class="tbtn" id="tShade" title="Minimizar (ventana flotante)">▁</button>
         <button class="tbtn webonly" id="btnPip" title="Mini ventana siempre visible">▣</button>
         <button class="tbtn hostonly" id="tMin" title="Minimizar a la barra de tareas">_</button>
         <button class="tbtn hostonly" id="tClose" title="Cerrar WinampYT">×</button>
@@ -288,7 +369,7 @@ input.vr::-webkit-slider-thumb{width:24px;height:12px}
       <button class="cbtn sm" id="bClear" title="Vaciar la lista">LIMPIAR</button>
       <button class="cbtn sm" id="bMp3" title="Guardar la canción seleccionada (o la que suena) en Música/WinampYT">MP3</button>
       <button class="cbtn sm" id="bMp3All" title="Guardar como MP3 todas las canciones de la lista">MP3 TODO</button>
-      <button class="cbtn sm" id="bMp3Dir" title="Abrir la carpeta de los MP3 (Música/WinampYT (formato M4A))">📁</button>
+      <button class="cbtn sm" id="bMp3Dir" title="Agregar canciones de tu teléfono">📁</button>
       <span class="count" id="plInfo">0 pistas</span>
     </div>
   </section>
@@ -389,7 +470,7 @@ input.vr::-webkit-slider-thumb{width:24px;height:12px}
   let msgT;
   const msg = (t, ms = 4000) => { el.msg.textContent = t; el.msg.title = t; clearTimeout(msgT); if (ms) msgT = setTimeout(() => { el.msg.textContent = ''; }, ms); };
   const curItem = () => S.items[S.cur];
-  const nameOf = it => !it ? '' : it.title ? (it.ch && !it.title.toLowerCase().includes(it.ch.toLowerCase()) ? `${it.ch} - ${it.title}` : it.title) : `YouTube ${it.id}`;
+  const nameOf = it => !it ? '' : it.title ? it.title : `YouTube ${it.id}`; // sin canal
   const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const itemsOf = r => !r || !r.items ? [] : Array.isArray(r.items) ? r.items : Array.isArray(r.items.value) ? r.items.value : [r.items];
   const armed = {};
@@ -416,7 +497,7 @@ input.vr::-webkit-slider-thumb{width:24px;height:12px}
 
   // ---------- Audio, ecualizador y análisis ----------
   const audio = new Audio(); audio.preload = 'auto';
-  window.__wy = { audio, title: () => nameOf(curItem()) }; // lo usa la app Android (notificación y botones)
+  window.__wy = { audio, title: () => nameOf(curItem()), addSongs: a => addSongs(a) }; // lo usa la app Android (notificación y botones)
   let actx = null, analyser = null, fbuf = null, wbuf = null, preGain = null, filters = [];
   function ensureCtx() {
     if (actx) { if (actx.state === 'suspended') actx.resume().catch(() => {}); return; }
@@ -586,7 +667,7 @@ input.vr::-webkit-slider-thumb{width:24px;height:12px}
   function updateMediaSession() {
     if (!('mediaSession' in navigator)) return;
     const it = curItem(); if (!it) return;
-    try { navigator.mediaSession.metadata = new MediaMetadata({ title: it.title || it.id, artist: it.ch || '', album: 'WinampYT',
+    try { navigator.mediaSession.metadata = new MediaMetadata({ title: it.title || it.id, artist: '', album: 'WinampYT',
       artwork: [{ src: `https://i.ytimg.com/vi/${it.id}/hqdefault.jpg`, sizes: '480x360', type: 'image/jpeg' }] }); } catch (e) {}
   }
   if ('mediaSession' in navigator) {
@@ -750,7 +831,7 @@ input.vr::-webkit-slider-thumb{width:24px;height:12px}
   }
   function songRow(it, attr, cls) {
     const inl = inListSet.has(it.id);
-    return `<li ${attr} class="${cls || ''}${inl ? ' added' : ''}" title="${escapeHtml(it.title)}"><span class="add">${inl ? '✓' : '＋'}</span><span class="t">${escapeHtml(it.title)}${it.ch ? ` <span class="c">· ${escapeHtml(it.ch)}</span>` : ''}</span><span class="d">${it.dur ? fmt(it.dur) : ''}</span></li>`;
+    return `<li ${attr} class="${cls || ''}${inl ? ' added' : ''}" title="${escapeHtml(it.title)}"><span class="add">${inl ? '✓' : '＋'}</span><span class="t">${escapeHtml(it.title)}</span><span class="d">${it.dur ? fmt(it.dur) : ''}</span></li>`;
   }
   function renderResults() {
     if (el.resWin.hidden) return;
@@ -759,7 +840,7 @@ input.vr::-webkit-slider-thumb{width:24px;height:12px}
     if (listsLoading) h.push('<li class="hdr">LISTAS DE REPRODUCCIÓN · buscando…</li>');
     else if (lists.length) h.push('<li class="hdr">LISTAS DE REPRODUCCIÓN · clic para ver sus canciones</li>');
     lists.forEach((p, j) => {
-      h.push(`<li data-p="${j}" class="pl${p.open ? ' open' : ''}" title="${escapeHtml(p.title)}"><span class="add">${p.open ? '▼' : '▶'}</span><span class="t">${escapeHtml(p.title)}${p.ch ? ` <span class="c">· ${escapeHtml(p.ch)}</span>` : ''}</span><span class="d">${p.songs ? p.songs.length + ' temas' : 'LISTA'}</span></li>`);
+      h.push(`<li data-p="${j}" class="pl${p.open ? ' open' : ''}" title="${escapeHtml(p.title)}"><span class="add">${p.open ? '▼' : '▶'}</span><span class="t">${escapeHtml(p.title)}</span><span class="d">${p.songs ? p.songs.length + ' temas' : 'LISTA'}</span></li>`);
       if (!p.open) return;
       if (p.loading) h.push('<li class="sub note">Cargando canciones de la lista…</li>');
       else if (p.err) h.push(`<li class="sub note">No se pudo abrir: ${escapeHtml(p.err)}</li>`);
@@ -897,7 +978,7 @@ mp3Busy = true; msg(`MP3: ${n} ${n > 1 ? 'canciones' : 'canción'} en cola…`, 
     } else {
       clearInterval(mp3Poll); mp3Poll = 0; el.bMp3.classList.remove('on');
       const d = r.done - (mp3Base ? mp3Base.done : 0), f = r.failed - (mp3Base ? mp3Base.failed : 0);
-      if (mp3Busy) msg(`MP3 listo: ${d} guardado${d === 1 ? '' : 's'} en Música/WinampYT (formato M4A)${f > 0 ? ` · ${f} con error (${r.lastError})` : ''}. Pulsa 📁 para abrir la carpeta.`, 15000);
+      if (mp3Busy) msg(`MP3 listo: ${d} guardado${d === 1 ? '' : 's'} en Música/WinampYT (formato M4A)${f > 0 ? ` · ${f} con error (${r.lastError})` : ''}. Las encuentras en la carpeta Música de tu teléfono.`, 15000);
       mp3Busy = false; mp3Base = null;
     }
   }
@@ -907,7 +988,183 @@ mp3Busy = true; msg(`MP3: ${n} ${n > 1 ? 'canciones' : 'canción'} en cola…`, 
     if (S.items.length > 5 && !confirmArm('mp3all', el.bMp3All, `¿${S.items.length}?`)) { msg(`Pulsa ¿${S.items.length}? para convertir las ${S.items.length} canciones a MP3.`, 4000); return; }
     queueMp3(S.items.slice(), S.plName || 'Lista ' + new Date().toISOString().slice(0, 10));
   };
-  el.bMp3Dir.onclick = () => { api('/api/mp3/open?sub=' + encodeURIComponent(S.plName || '')).then(r => msg('Carpeta: ' + (r.dir || ''), 5000)).catch(e => msg(e.message)); };
+  // ---- Agregar varias canciones: pegar o escribir una lista de nombres ----
+  (function bulkAdd() {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<button class="cbtn sm" id="bBulk" title="Pega o escribe varios nombres y los busco todos en YouTube">📝 AGREGAR VARIAS (PEGAR LISTA)</button>';
+    el.bAdd.parentElement.after(row);
+    const box = document.createElement('div'); box.className = 'bulk'; box.hidden = true;
+    box.innerHTML = '<section class="win bulkbox">' +
+      '<div class="titlebar"><span class="stripes"></span><span class="ttl">AGREGAR VARIAS</span><span class="stripes"></span></div>' +
+      '<div class="bulkhelp" id="bulkHelp">Escribe o pega <b>una canción por línea</b> (artista y título). Busco primero la versión de estudio/álbum y la agrego a tu lista.</div>' +
+      '<textarea id="bulkText" class="lcdinput" spellcheck="false" autocomplete="off" placeholder="Dream Theater - Pull Me Under&#10;Metallica - One&#10;Queen - Bohemian Rhapsody"></textarea>' +
+      '<div class="bulkreview" id="bulkReview" hidden></div>' +
+      '<div class="bulkstat" id="bulkStat"></div>' +
+      '<div class="row" id="bulkRvRow" hidden><button class="cbtn sm" id="bulkRv"></button></div>' +
+      '<div class="row"><button class="cbtn sm" id="bulkGo">AGREGAR</button><button class="cbtn sm" id="bulkPaste">PEGAR</button><button class="cbtn sm" id="bulkClose">CERRAR</button></div>' +
+      '</section>';
+    document.body.appendChild(box);
+    const $ = id => document.getElementById(id);
+    let busy = false, cancel = false, doubts = [], reviewing = false;
+    const stat = t => { $('bulkStat').textContent = t; };
+    const fmt = s => s > 0 ? Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0') : '';
+    // quita numeración o viñetas del inicio ("1. ", "2) ", "- ", "• ")
+    const clean = s => s.replace(/^\s*(?:\d{1,3}\s*[.)\-:]\s+|[-•*·]\s+)/, '').replace(/\s+/g, ' ').trim();
+
+    // ---------- elegir la mejor versión ----------
+    const nrm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const STOP = new Set(['the', 'a', 'an', 'el', 'la', 'los', 'las', 'de', 'del', 'y', 'and', 'feat', 'ft', 'featuring', 'official', 'audio', 'video', 'lyrics', 'lyric', 'hd', 'con', 'by']);
+    const toks = s => nrm(s).split(' ').filter(t => t && !STOP.has(t));
+    const LIVE = /\b(live|en vivo|ao vivo|en directo|directo|concierto|concert|festival|tour|unplugged|acoustic|acustico|sesion|session|sessions)\b/;
+    const OTHER = /\b(cover|karaoke|instrumental|tutorial|lesson|leccion|reaction|reaccion|review|remix|mashup|nightcore|slowed|sped up|reverb|8d|tribute|tributo|piano|playthrough|backing track|medley|full album|album completo|compilation|recopilacion|1 hour|loop|snippet|preview|teaser|clip|excerpt|fragment|sample|trailer|audience|bootleg|fancam|fan cam|low quality)\b/;
+    const inQ = (nq, w) => new RegExp('\\b' + w + '\\b').test(nq);
+    const coverage = (q, c) => {
+      const qt = toks(q); if (!qt.length) return 0;
+      const hay = new Set(toks(c.title + ' ' + c.ch));
+      return qt.filter(t => hay.has(t)).length / qt.length;
+    };
+    function scoreOf(q, c, ref, kind) {
+      const nq = nrm(q), nt = nrm(c.title), nch = nrm(c.ch);
+      const hit = coverage(q, c);
+      let s = 100 * hit; if (hit < 0.5) s -= 80;
+      if (kind === 'songs') s += 80;                                   // versión de álbum (YouTube Music)
+      if (/\btopic$/.test(nch)) s += 60;                               // canal "Artista - Topic" = audio oficial del álbum
+      if (c.v) s += 15;
+      if (/vevo$/.test(nch.replace(/ /g, ''))) s += 10;
+      if (/\bofficial audio\b/.test(nt)) s += 25; else if (/\bofficial (music )?video\b/.test(nt)) s += 10;
+      let live = false, other = false, tag = '', m = nt.match(LIVE);
+      if (m) { live = true; tag = 'EN VIVO'; s += inQ(nq, m[1]) ? 20 : -20; }   // en vivo: válido, pero detrás del estudio
+      m = nt.match(OTHER); if (m && !inQ(nq, m[1])) { s -= 60; other = true; tag = 'OTRA VERSIÓN'; }   // covers, remixes, fragmentos...
+      if (c.s) s -= 200;                                               // Shorts
+      if (c.dur <= 0) s -= 30; else if (c.dur < 60) s -= 200; else if (c.dur < 90) s -= 60;   // fragmentos
+      let devi = 0;
+      if (ref && c.dur > 0) {
+        const r = c.dur / ref;
+        devi = Math.abs(r - 1);
+        if (r > 1.15) s -= Math.min(50, 100 * (r - 1.15));             // más larga: normal en vivo
+        if (r < 0.85) s -= Math.min(100, 150 * (0.85 - r));            // más corta: posible versión incompleta
+        if (r < 0.7) s -= 40;
+        if (r > 1.8) s -= 40;                                          // álbumes completos, mixes
+      }
+      return { c, sc: s, hit, live, other, tag, devi, kind };
+    }
+    function rank(q, list, kind) {
+      const nq = nrm(q);
+      const good = list.filter(c => !c.s && c.dur >= 90 && coverage(q, c) >= 0.6 && !(OTHER.test(nrm(c.title)) && !OTHER.test(nq)));
+      const ds = good.map(c => c.dur).sort((a, b) => a - b);
+      const ref = ds.length ? ds[Math.floor(ds.length / 2)] : 0;
+      return list.map((c, i) => { const r = scoreOf(q, c, ref, kind); r.sc -= i * 2; return r; });
+    }
+    async function ask(kind, n, q) {
+      try {
+        const r = await api('/api/search?kind=' + kind + '&n=' + n + '&q=' + encodeURIComponent(q));
+        return r && r.ok && r.items ? r.items : [];
+      } catch (e) { return []; }
+    }
+    async function resolve(q) {
+      const wantsLive = LIVE.test(nrm(q));
+      const songs = rank(q, wantsLive ? [] : await ask('songs', 8, q), 'songs').sort((a, b) => b.sc - a.sc);
+      const t = songs[0];
+      if (t && t.hit >= 0.7 && t.c.dur >= 90 && !t.live && t.sc >= 140) return { q, best: t.c, doubt: false, alts: [] };
+      const vids = rank(q, await ask('videos', 15, q), 'videos');
+      const all = songs.concat(vids).filter(r => !r.c.s).sort((a, b) => b.sc - a.sc);
+      // si lo mejor que hay es un cover/remix/fragmento, mejor no agregarlo: queda como "sin resultado"
+      if (!all.length || all[0].sc < -100 || all[0].hit < 0.34 || all[0].other) return { q, best: null };
+      const b = all[0];
+      const seen = new Set([b.c.id]);
+      const alts = [];
+      for (const r of all.slice(1)) {
+        if (alts.length >= 3) break;
+        if (seen.has(r.c.id) || r.c.dur < 90 || r.hit < 0.5) continue;
+        seen.add(r.c.id); alts.push(Object.assign({}, r.c, { live: r.live, tag: r.tag }));
+      }
+      const doubt = b.hit < 0.7 || b.other || b.devi > 0.3 || b.sc < 60;
+      return { q, best: Object.assign({}, b.c, { live: b.live, tag: b.tag }), doubt, alts };
+    }
+
+    // ---------- cambiar una canción por otra versión ----------
+    function swapSong(oldId, it) {
+      if (oldId === it.id) return true;
+      const i = S.items.findIndex(x => x.id === oldId);
+      if (i < 0) return false;
+      if (S.items.some(x => x.id === it.id)) { msg('Esa versión ya está en tu lista.', 2500); return false; }
+      S.items[i] = { id: it.id, title: it.title || '', ch: it.ch || '', dur: it.dur || 0 };
+      markDirty(); save(); scheduleRender();
+      return true;
+    }
+    function optLabel(o, mark) {
+      return (mark ? '✓ ' : '') + (o.title || '') + (o.ch ? ' · ' + o.ch : '') + (o.dur ? ' · ' + fmt(o.dur) : '') + (o.tag ? ' · ' + o.tag : '');
+    }
+    function showReview(on) {
+      reviewing = on;
+      $('bulkReview').hidden = !on; $('bulkText').hidden = on; $('bulkHelp').hidden = on;
+      $('bulkRv').textContent = on ? 'VOLVER' : 'REVISAR ' + doubts.length + ' CON DUDAS';
+      if (!on) return;
+      const host = $('bulkReview'); host.textContent = '';
+      doubts.forEach(d => {
+        const blk = document.createElement('div'); blk.className = 'rv';
+        const qd = document.createElement('div'); qd.className = 'rvq'; qd.textContent = d.q; blk.appendChild(qd);
+        const btns = [];
+        const refresh = () => btns.forEach(x => { x.b.classList.toggle('on', x.o.id === d.cur.id); x.b.textContent = optLabel(x.o, x.o.id === d.cur.id); });
+        [d.best].concat(d.alts).forEach(o => {
+          const b = document.createElement('button'); b.className = 'rvopt';
+          b.onclick = () => { if (swapSong(d.cur.id, o)) { d.cur = o; refresh(); } };
+          btns.push({ b, o }); blk.appendChild(b);
+        });
+        refresh(); host.appendChild(blk);
+      });
+    }
+
+    $('bBulk').onclick = () => { box.hidden = false; if (!busy) { stat(''); if (reviewing) showReview(false); } $('bulkText').focus(); };
+    $('bulkClose').onclick = () => { if (busy) cancel = true; box.hidden = true; };
+    $('bulkRv').onclick = () => showReview(!reviewing);
+    $('bulkPaste').onclick = async () => {
+      if (reviewing) showReview(false);
+      const ta = $('bulkText');
+      try {
+        const t = await navigator.clipboard.readText();
+        if (t) { ta.value = ta.value.trim() ? ta.value.replace(/\s*$/, '') + '\n' + t : t; return; }
+      } catch (e) { /* sin permiso: se pega a mano */ }
+      ta.focus(); stat('Mantén pulsado el cuadro y elige "Pegar".');
+    };
+    $('bulkGo').onclick = async () => {
+      if (busy) { cancel = true; stat('Cancelando…'); return; }
+      if (reviewing) showReview(false);
+      const seen = new Set();
+      const lines = $('bulkText').value.split(/\r?\n/).map(clean).filter(l => {
+        const k = l.toLowerCase(); if (l.length < 2 || seen.has(k)) return false; seen.add(k); return true;
+      });
+      if (!lines.length) { stat('Escribe o pega al menos un nombre.'); return; }
+      busy = true; cancel = false; doubts = []; $('bulkRvRow').hidden = true;
+      $('bulkGo').textContent = 'CANCELAR'; $('bulkText').readOnly = true;
+      const found = [], missing = [], pend = [];
+      let i = 0;
+      for (; i < lines.length && !cancel; i++) {
+        stat('Buscando ' + (i + 1) + ' de ' + lines.length + ': ' + lines[i]);
+        try {
+          const r = await resolve(lines[i]);
+          if (r.best) { found.push(r.best); if (r.doubt && r.alts.length) pend.push(Object.assign(r, { cur: r.best })); }
+          else missing.push(lines[i]);
+        } catch (e) { missing.push(lines[i]); }
+      }
+      const rest = lines.slice(i);
+      const had = new Set(S.items.map(x => x.id));
+      const before = S.items.length;
+      if (found.length) addSongs(found);
+      const added = S.items.length - before, dup = found.length - added;
+      doubts = pend.filter(d => !had.has(d.best.id));
+      busy = false; cancel = false;
+      $('bulkGo').textContent = 'AGREGAR'; $('bulkText').readOnly = false;
+      $('bulkText').value = missing.concat(rest).join('\n');
+      stat('Listo: ' + added + ' agregada' + (added === 1 ? '' : 's') +
+        (dup ? ', ' + dup + ' ya estaba' + (dup === 1 ? '' : 'n') : '') +
+        (missing.length ? '. ' + missing.length + ' sin resultado (quedaron en el cuadro)' : '') +
+        (rest.length ? '. ' + rest.length + ' sin buscar (cancelado)' : '') + '.');
+      if (doubts.length) { $('bulkRvRow').hidden = false; $('bulkRv').textContent = 'REVISAR ' + doubts.length + ' CON DUDAS'; }
+    };
+  })();
+
+  el.bMp3Dir.onclick = () => { if (window.AndroidApp) { window.AndroidApp.pickFiles(); return; } api('/api/mp3/open?sub=' + encodeURIComponent(S.plName || '')).then(r => msg('Carpeta: ' + (r.dir || ''), 5000)).catch(e => msg(e.message)); };
 
   // ---------- Listas guardadas ----------
   let plNames = [], pendingLoad = { name: '', t: 0 }, nameMode = '';
@@ -1017,7 +1274,7 @@ mp3Busy = true; msg(`MP3: ${n} ${n > 1 ? 'canciones' : 'canción'} en cola…`, 
     marqPos = 0; marqLast = 0;
   }
   const toggleShade = () => { S.shade = !S.shade; applyShade(); save(); };
-  el.tShade.onclick = toggleShade; el.sRestore.onclick = toggleShade;
+  el.tShade.onclick = () => { if (window.AndroidApp) window.AndroidApp.minimize(); else toggleShade(); }; el.sRestore.onclick = toggleShade;
 
   function setGhostUI(on) { ghostOn = on; document.body.classList.toggle('ghost', on); [el.tGhost, el.sGhost].forEach(b => b.classList.toggle('on', on)); el.oGhost.textContent = on ? 'DESACTIVAR' : 'ACTIVAR'; el.oGhost.classList.toggle('on', on); }
   const toggleGhost = () => {

@@ -20,9 +20,13 @@ import java.util.concurrent.ConcurrentHashMap
 /** Hace lo que hacía yt-dlp en la versión de Windows: buscar, listar y bajar el audio. */
 object YtEngine {
 
-    class Item(val id: String, val dur: Long, val ch: String, val title: String) {
+    class Item(
+        val id: String, val dur: Long, val ch: String, val title: String,
+        val verified: Boolean = false, val short: Boolean = false
+    ) {
         fun toJson(): JSONObject =
             JSONObject().put("id", id).put("dur", dur).put("ch", ch).put("title", title)
+                .put("v", verified).put("s", short)
     }
 
     private val svc get() = ServiceList.YouTube
@@ -47,7 +51,8 @@ object YtEngine {
 
     private fun toItem(s: StreamInfoItem): Item? {
         val id = videoId(s.url ?: return null) ?: return null
-        return Item(id, maxOf(0L, s.duration), s.uploaderName ?: "", s.name ?: id)
+        val short = try { s.isShortFormContent } catch (_: Throwable) { false }
+        return Item(id, maxOf(0L, s.duration), s.uploaderName ?: "", s.name ?: id, s.isUploaderVerified, short)
     }
 
     fun friendly(e: Throwable): String = when {
@@ -56,18 +61,19 @@ object YtEngine {
     }
 
     // ---------------- Búsqueda ----------------
-    fun search(term: String): List<Item> {
+    fun search(term: String, limit: Int = 20, songs: Boolean = false): List<Item> {
         init()
-        val qh = svc.searchQHFactory.fromQuery(term, listOf(YoutubeSearchQueryHandlerFactory.VIDEOS), "")
+        val filter = if (songs) YoutubeSearchQueryHandlerFactory.MUSIC_SONGS else YoutubeSearchQueryHandlerFactory.VIDEOS
+        val qh = svc.searchQHFactory.fromQuery(term, listOf(filter), "")
         val info = SearchInfo.getInfo(svc, qh)
         val out = ArrayList<Item>()
         fun take(list: List<InfoItem>) {
-            for (it in list) if (it is StreamInfoItem && out.size < 20) toItem(it)?.let { i -> out.add(i) }
+            for (it in list) if (it is StreamInfoItem && out.size < limit) toItem(it)?.let { i -> out.add(i) }
         }
         take(info.relatedItems)
         var page = info.nextPage
         var tries = 0
-        while (out.size < 20 && page != null && tries < 2) {
+        while (out.size < limit && page != null && tries < 2) {
             val more = SearchInfo.getMoreItems(svc, qh, page)
             take(more.items)
             page = more.nextPage

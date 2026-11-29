@@ -88,6 +88,9 @@ class PlayerService : Service() {
 
     override fun onDestroy() {
         main.removeCallbacksAndMessages(null)
+        WinampWidget.title = "WinampYT"
+        WinampWidget.playing = false
+        WinampWidget.refresh(this)
         wake?.let { if (it.isHeld) it.release() }
         session.release()
         super.onDestroy()
@@ -122,6 +125,10 @@ class PlayerService : Service() {
                     title = t
                     updateSession()
                     getSystemService(NotificationManager::class.java).notify(NID, notification())
+                    WinampWidget.title = t
+                    WinampWidget.playing = p
+                    WinampWidget.refresh(this)
+                    MainActivity.instance?.updatePip(p)
                     setWake(p)
                 }
             } catch (_: Exception) {

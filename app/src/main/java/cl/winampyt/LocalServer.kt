@@ -52,6 +52,8 @@ class LocalServer(private val ctx: Context, port: Int) : NanoHTTPD("127.0.0.1", 
     private val stateFile = File(ctx.filesDir, "estado.json")
     private val mp3 = Mp3Queue(ctx, cacheDir)
 
+    init { LocalLibrary.init(ctx) }
+
     companion object {
         fun safeName(n: String): String =
             n.replace(Regex("[\\\\/:*?\"<>|\\u0000-\\u001f]"), "").trim().trimEnd('.').take(60).trim()
@@ -111,7 +113,7 @@ class LocalServer(private val ctx: Context, port: Int) : NanoHTTPD("127.0.0.1", 
 
                 uri == "/api/search" -> {
                     val t = (q["q"] ?: "").replace(Regex("[\"\\r\\n]"), " ").trim()
-                    if (t.isEmpty()) fail("Búsqueda vacía") else items(YtEngine.search(t), "Sin resultados")
+                    if (t.isEmpty()) fail("Búsqueda vacía") else items(YtEngine.search(t, (q["n"]?.toIntOrNull() ?: 20).coerceIn(1, 20), q["kind"] == "songs"), "Sin resultados")
                 }
                 uri == "/api/searchlists" -> {
                     val t = (q["q"] ?: "").replace(Regex("[\"\\r\\n]"), " ").trim()
@@ -125,12 +127,19 @@ class LocalServer(private val ctx: Context, port: Int) : NanoHTTPD("127.0.0.1", 
                 uri == "/api/prep" -> {
                     val id = q["id"] ?: ""
                     if (!Regex("^[\\w-]{11}$").matches(id)) fail("id no válido")
-                    else {
+                    else if (LocalLibrary.get(id) != null) {
+                        val e = LocalLibrary.get(id)!!
+                        val size = try {
+                            ctx.contentResolver.openFileDescriptor(e.uri, "r")?.use { it.statSize } ?: -1L
+                        } catch (ex: Exception) { return fail("No se pudo abrir el archivo (¿lo moviste o borraste?)") }
+                        json(JSONObject().put("ok", true).put("url", "/local/$id").put("size", size))
+                    } else {
                         val f = YtEngine.prep(id, cacheDir)
                         json(JSONObject().put("ok", true).put("url", "/audio/${f.name}").put("size", f.length()))
                     }
                 }
                 uri.startsWith("/audio/") -> audio(session, uri.substring(7))
+                uri.startsWith("/local/") -> local(session, uri.substring(7))
 
                 uri == "/api/state" ->
                     if (session.method == Method.POST) {
@@ -163,6 +172,7 @@ class LocalServer(private val ctx: Context, port: Int) : NanoHTTPD("127.0.0.1", 
                 uri == "/api/mp3" -> {
                     val id = q["id"] ?: ""
                     if (!Regex("^[\\w-]{11}$").matches(id)) fail("id no válido")
+                    else if (LocalLibrary.get(id) != null) fail("Esa canción ya es un archivo de tu teléfono")
                     else {
                         val n = mp3.add(Mp3Queue.Job(id, q["title"] ?: "", q["sub"] ?: ""))
                         json(JSONObject().put("ok", true).put("pending", n))
@@ -189,17 +199,31 @@ class LocalServer(private val ctx: Context, port: Int) : NanoHTTPD("127.0.0.1", 
         return r
     }
 
-    private fun audio(session: IHTTPSession, name: String): Response {
-        val m = Regex("^([\\w-]{11})\\.(m4a|webm|mp4|opus|ogg|mp3)$").matchEntire(name) ?: return notFound()
-        val f = File(cacheDir, name)
-        if (!f.exists()) return notFound()
-        val mime = when (m.groupValues[2]) {
-            "m4a", "mp4" -> "audio/mp4"
-            "webm" -> "audio/webm"
-            "opus", "ogg" -> "audio/ogg"
-            else -> "audio/mpeg"
+    private class RangeStream(
+        private val ch: java.nio.channels.FileChannel,
+        private val closer: () -> Unit,
+        start: Long,
+        private var left: Long
+    ) : InputStream() {
+        init { ch.position(start) }
+        override fun read(): Int {
+            val one = ByteArray(1)
+            return if (read(one, 0, 1) <= 0) -1 else one[0].toInt() and 0xff
         }
-        val len = f.length()
+        override fun read(b: ByteArray, off: Int, len: Int): Int {
+            if (left <= 0) return -1
+            val n = ch.read(java.nio.ByteBuffer.wrap(b, off, minOf(len.toLong(), left).toInt()))
+            if (n > 0) left -= n
+            return n
+        }
+        override fun close() { closer() }
+    }
+
+    /** Responde con soporte de Range (necesario para adelantar/retroceder en el audio). */
+    private fun ranged(
+        session: IHTTPSession, mime: String, len: Long,
+        open: (start: Long, count: Long) -> InputStream
+    ): Response {
         var start = 0L
         var end = len - 1
         var partial = false
@@ -222,29 +246,45 @@ class LocalServer(private val ctx: Context, port: Int) : NanoHTTPD("127.0.0.1", 
             return r
         }
         val count = end - start + 1
-        val raf = RandomAccessFile(f, "r")
-        raf.seek(start)
-        val stream = object : InputStream() {
-            var left = count
-            override fun read(): Int {
-                if (left <= 0) return -1
-                val b = raf.read()
-                if (b >= 0) left--
-                return b
-            }
-            override fun read(b: ByteArray, off: Int, len: Int): Int {
-                if (left <= 0) return -1
-                val n = raf.read(b, off, minOf(len.toLong(), left).toInt())
-                if (n > 0) left -= n
-                return n
-            }
-            override fun close() { raf.close() }
-        }
         val status = if (partial) Response.Status.PARTIAL_CONTENT else Response.Status.OK
-        val r = newFixedLengthResponse(status, mime, stream, count)
+        val r = newFixedLengthResponse(status, mime, open(start, count), count)
         r.addHeader("Accept-Ranges", "bytes")
         if (partial) r.addHeader("Content-Range", "bytes $start-$end/$len")
         r.addHeader("Cache-Control", "no-store")
         return r
+    }
+
+    private fun audio(session: IHTTPSession, name: String): Response {
+        val m = Regex("^([\\w-]{11})\\.(m4a|webm|mp4|opus|ogg|mp3)$").matchEntire(name) ?: return notFound()
+        val f = File(cacheDir, name)
+        if (!f.exists()) return notFound()
+        val mime = when (m.groupValues[2]) {
+            "m4a", "mp4" -> "audio/mp4"
+            "webm" -> "audio/webm"
+            "opus", "ogg" -> "audio/ogg"
+            else -> "audio/mpeg"
+        }
+        return ranged(session, mime, f.length()) { start, count ->
+            val raf = RandomAccessFile(f, "r")
+            RangeStream(raf.channel, { raf.close() }, start, count)
+        }
+    }
+
+    /** Canción elegida desde el teléfono: se lee directo del archivo original, sin copiarla. */
+    private fun local(session: IHTTPSession, id: String): Response {
+        val e = LocalLibrary.get(id) ?: return notFound()
+        val probe = try { ctx.contentResolver.openFileDescriptor(e.uri, "r") } catch (ex: Exception) { null }
+            ?: return notFound()
+        val len = probe.statSize
+        probe.close()
+        if (len <= 0) {
+            val ins = ctx.contentResolver.openInputStream(e.uri) ?: return notFound()
+            return newChunkedResponse(Response.Status.OK, e.mime, ins)
+        }
+        return ranged(session, e.mime, len) { start, count ->
+            val p = ctx.contentResolver.openFileDescriptor(e.uri, "r")!!
+            val fis = java.io.FileInputStream(p.fileDescriptor)
+            RangeStream(fis.channel, { fis.close(); p.close() }, start, count)
+        }
     }
 }

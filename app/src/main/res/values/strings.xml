@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">WinampYT</string>
+    <string name="widget_desc">Reproductor de WinampYT</string>
 </resources>
